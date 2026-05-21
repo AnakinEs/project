@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Справочник</title>
+  <link rel="stylesheet" href="../css/project-test.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200&display=swap" rel="stylesheet">
+  <link href="../css/prism.css" rel="stylesheet">
+  <script src="../js/prism.js"></script>
+  <script src="../js/project.js"></script>
+</head>
+
+<body>
+  <div class="main-wrapper">
+    <main id="content" class="main_content" role="main">
+      <article class="main-page-content" lang="ru"> <!-- lang="ru не совсем понял для чего-->
+        <section>
+          <p><code>"use strict"</code> — это директива в JavaScript, которая включает строгий режим выполнения кода.</p>
+          <p>Он помогает избегать скрытых ошибок, делает код безопаснее и запрещает некоторые “плохие практики” языка.
+          </p>
+          <pre><code class="language-js"><script type="text/plain">"use strict";
+
+x = 10; // Ошибка, переменная не объявлена</script></code></pre>
+          <p>Без <code>strict mode</code> JavaScript создал бы глобальную переменную автоматически.</p>
+          <p>Он добавил новые возможности в язык и изменил некоторые из существующих. Чтобы устаревший код работал, как
+            и раньше, по умолчанию подобные изменения не применяются. Поэтому нам нужно явно их активировать с помощью
+            специальной директивы: <code>"use strict"</code>.</p>
+          <p>Директива выглядит как строка: <code>"use strict"</code> или <code>'use strict'</code>. Когда она
+            находится в начале скрипта, весь сценарий работает в «современном» режиме.</p>
+          <p>Забегая вперёд, заметим, что вместо всего
+            скрипта
+            <code>"use strict"</code> можно поставить в начале большинства видов функций. Это позволяет включить
+            строгий режим только в конкретной функции. Но обычно люди используют его для всего файла.
+          </p>
+          <p>Современный JavaScript поддерживает «классы» и «модули» — продвинутые структуры языка (и мы, конечно,
+            до них доберёмся), которые автоматически включают строгий режим. Поэтому в них нет нужды добавлять
+            директиву <code>"use strict"</code>. TypeScript тоже генерирует <code>strict mode</code>. Cовременные
+            сборщики и фреймворки включают его сами</p>
+          <ul>
+            <li>запрещает дублирование параметров функции;</li>
+            <li>не даёт использовать некоторые зарезервированные слова;</li>
+            <li><code>this</code> в обычной функции становится <code>undefined</code>, а не <code>window</code>;</li>
+            <li>некоторые <span class="meaning" data-tooltip="«Тихие ошибки» (silent errors) в JavaScript — это ситуации, когда код выполняется без остановки и вывода сообщения об ошибке в консоль, но работает неправильно, приводя к логическим ошибкам или неверным данным. Они сложнее всего отлаживаются.">тихие ошибки</span> превращаются в явные <span class="meaning"
+                data-tooltip="Исключения (exceptions) в JavaScript — это способ обработки ошибок, который позволяет программе не «падать», а элегантно реагировать на внештатные ситуации.">exceptions</span>.
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+  <script>
+    function show(param) {
+      if ((event.target.parentElement.tagName == "PRE") && (event.target.parentElement.nextElementSibling.tagName == "IFRAME")) {
+        event.target.parentElement.nextElementSibling.remove();
+        event.target.parentElement.insertAdjacentHTML('afterend', param);
+        event.target.blur();
+      } else if ((event.target.parentElement.tagName == "PRE") && !(event.target.parentElement.nextElementSibling.tagName == "IFRAME")) {
+        event.target.parentElement.insertAdjacentHTML('afterend', param);
+        event.target.blur();
+      }
+    }
+  </script>
+
+  <script>
+    content.onclick = function (event) {
+      if (event.target.className != 'task__solution') return;
+      let decisionDiv = event.target.closest('.decision_div');
+      // let decisionDiv = document.querySelector('.decision_div');
+      let decisionContent = decisionDiv.querySelector('.decision_content');
+      decisionContent.classList.toggle('open');
+    }
+  </script>
+</body>
