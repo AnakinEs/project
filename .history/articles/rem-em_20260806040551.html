@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Справочник</title>
+  <link rel="stylesheet" href="../css/project-test.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200&display=swap" rel="stylesheet">
+  <link href="../css/prism.css" rel="stylesheet">
+  <script src="../scripts/prism.js"></script>
+  <script src="../js/project.js"></script>
+</head>
+
+<body>
+  <div class="main-wrapper">
+    <main id="content" class="main_content" role="main">
+      <article class="main-page-content" lang="ru"> <!-- lang="ru не совсем понял для чего-->
+        <section aria-labelledby="sample">
+        <article aria-labelledby="rem, em">
+          <h1 id="rem, em"><a href="https://doka.guide/css/rem-em/">rem, em</a></h1>
+          <p>Относительные единицы измерения, которые считаются от размера шрифта.</p>
+
+          <section aria-labelledby='Кратко'>
+            <h2 id='Кратко'>Кратко</h2>
+            <div class="section-content">
+              <p>Задаёт размер относительно величины шрифта родительского элемента — <code>em</code> (от ephemeral unit — «относительная единица измерения») или корневого элемента <code>&lt;html&gt;</code> или <code>&lt;svg&gt;</code> — <code>rem</code> (от root ephemeral unit — «главная относительная единица»).</p>
+            </div>
+          </section>
+
+          <section aria-labelledby="Пример">
+            <h2 id="Пример">Пример</h2>
+            <div class="section-content">
+              <p>Пусть размер шрифта корневого элемента <code>&lt;html&gt;</code> будет равен 16 пикселям:</p>
+              <pre><code class="language-css">html {
+  font-size: 16px;
+}</code></pre>
+              <p>Тогда размер шрифта элемента с классом <code>block</code> будет равен 16px × 1,5 = 24px:</p>
+              <pre><code class="language-css">.block {
+  font-size: 1.5rem;
+}</code></pre>
+              <p>Значение в единицах <code>em</code> всегда рассчитывается от размера шрифта элемента: оно либо наследуется от родителя, либо задаётся на самом элементе. Продолжая наш пример, если элементу блока просто задать ширину <code>5em</code>, то для расчёта будет использован унаследованный размер шрифта: 16px × 1,5 × 5 = 120px.</p>
+<pre><code class="language-css">.block__elem {
+  width: 5em;
+}</code></pre>
+              <p>А если самому элементу задать размер шрифта <code>2em</code>, то к унаследованному размеру добавится ещё один множитель: 16px × 1,5 × 5 × 2 = 240px.</p>
+              <pre><code class="language-css">.block__elem {
+  width: 5em;
+  font-size: 2em;
+}</code></pre>
+              <div class="note notecard" id="transparent-js">
+                <div class="important_type">Свои объяснения</div>
+                <p><strong>css</strong></p>
+                <pre><code class="language-css">html {
+  font-size: 16px;
+}
+
+.block {
+  font-size: 1.5rem; /* 1) 16px × 1,5 = 24px для p */
+}
+
+.block__elem {
+  /* 2) 16px × 1,5 × 5 = 120px для block__elem */
+  /* 4) 16px × 1,5 × 5 × 2 = 240px для block__elem */
+  width: 5em; 
+  font-size: 2em; /* 3) 16px × 1,5 × 2 = 48px для p */
+}</code></pre>
+                <p><strong>html</strong></p>
+                <pre><code class="language-html">&lt;div class="block"&gt;
+  &lt;div class="block__elem"&gt;
+    &lt;p&gt;Привет&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="Как пишется">
+            <h2 id="Как пишется">Как пишется</h2>
+            <div class="section-content">
+              <p>Как и все остальные единицы измерения в CSS — <code>em</code> и <code>rem</code> пишутся сразу после числового значения без пробела:</p>
+              <pre><code class="language-css">.selector {
+  width: 10em;
+}
+
+.selector {
+  margin: 5rem;
+}</code></pre>
+            </div>
+          </section>
+
+          <section aria-labelledby="Как понять">
+            <h2 id="Как понять">Как понять</h2>
+            <div class="section-content">
+              <p>Единицы <code>em</code> и <code>rem</code> используют для вычисления размера шрифта, но применимы вычисленные значения для любых свойств, в которых указываются размеры: <code>width</code>, <code>height</code>, <code>padding</code>, <code>margin</code>, <code>border-width</code> и так далее.</p>
+              <p>Итоговое значение размера, заданное через <code>em</code> и <code>rem</code>, вычисляется динамически и меняется, когда значение, от которого вычислялось <code>em</code> и <code>rem</code>, изменится.</p>
+            </div>
+          </section>
+
+          <section aria-labelledby="Подсказки">
+            <h2 id="Подсказки">Подсказки</h2>
+            <div class="section-content">
+              <p>Часто при работе с <code>rem</code> для селектора <code>html</code> пишется следующее CSS-правило:</p>
+              <pre><code class="language-css">html {
+  font-size: 62.5%;
+}</code></pre>
+              <p>Магическое число 62.5% равняется 10 пикселям при учёте, что стандартный размер шрифта браузера по умолчанию равен 16 пикселям. 16px = 100%, 10px = 62.5%.</p>
+              <p>Когда 1rem = 10px гораздо проще вести все расчёты при вёрстке.</p>
+            </div>
+          </section>
+
+          <section aria-labelledby="На практике">
+            <h2 id="На практике">На практике</h2>
+            <div class="section-content">
+              <div class="note notecard" id="transparent-js">
+                <div class="important_type"><a href="https://doka.guide/people/realetive/">Realetive</a> советует</div>
+                <p>Если размер страницы был изменён глобально, то есть через настройки операционной системы или с помощью Ctrl + / Ctrl -, то значение шрифта у <code>&lt;html&gt;</code> также пропорционально изменится, даже если оно было задано явно. Такое масштабирование будет происходить более пропорционально, если при вёрстке вы сможете найти закономерности размеров элементов относительно размера шрифта.</p>
+              </div>
+
+              <div class="note notecard" id="transparent-js">
+                <div class="important_type"><a href="https://doka.guide/people/solarrust/">Алёна Батицкая</a> советует</div>
+                <p>При помощи относительных единиц шрифта можно классно верстать адаптивные сайты. Например, если в мобильном и десктопном макетах пропорции одинаковые, и меняются только фактические размеры, то можно сделать, например, так:</p>
+
+<pre class="language-css" tabindex="0"><span class="token selector">html</span> <span class="token punctuation">{</span>
+  <span class="token comment">/* 10px */</span>
+  <span class="token property">font-size</span><span class="token punctuation">:</span> 62.5%<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.title-block</span> <span class="token punctuation">{</span>
+  <span class="token comment">/* 10rem * 10px = 100px */</span>
+  <span class="token property">width</span><span class="token punctuation">:</span> 10rem<span class="token punctuation">;</span>
+  <span class="token comment">/* 2rem * 10px = 20px */</span>
+  <span class="token property">font-size</span><span class="token punctuation">:</span> 2rem<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token atrule"><span class="token rule">@media</span> <span class="token punctuation">(</span><span class="token property">max-width</span><span class="token punctuation">:</span> <span class="meaning" data-tooltip="Если ширина меньше <code>640px</code>">640px</span><span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
+  <span class="token selector">html</span> <span class="token punctuation">{</span>
+    <span class="token comment">/* 8px */</span>
+    <span class="token property">font-size</span><span class="token punctuation">:</span> 50%<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></pre>
+                <p>Без дополнительных правил ширина блока уменьшилась до 80px, а размер шрифта внутри до 16px.</p>
+                <p>Всего одним правилом мы масштабировали размеры блока и шрифта внутри него. Очень элегантное решение 😇</p>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="На собеседовании">
+            <h2 id="На собеседовании">На собеседовании</h2>
+            <div class="section-content">
+              <p>Почему лучше использовать <code>em</code> и <code>rem</code> вместо <code>px</code> с точки зрения доступности интерфейса?</p>
+              <p><a href="https://doka.guide/people/ra1nbow1/">Матвей Романов</a> отвечает:</p>
+            </div>
+          </section>
+
+          <section aria-labelledby="Что такое em">
+            <h3 id="Что такое em">Что такое em</h3>
+            <div class="section-content">
+              <p>Единицы <code>em</code> в CSS — это относительная единица измерения, которую используют для определения размера элементов, в основном для размера шрифта. Поскольку так задаются размеры относительно родительского элемента, <code>1em</code> равен размеру шрифта, установленному в родительском элементе.</p>
+              <p>Это означает, что если установите размер шрифта в родительском <code>&lt;div&gt;</code> как <code>20px</code> и размер шрифта дочернего <code>&lt;div&gt;</code> как <code>2em</code>, размер шрифта в дочернем <code>&lt;div&gt;</code> будет равен <code>40px</code>.</p>
+            </div>
+          </section>
+
+          <section aria-labelledby="Польза для доступности">
+            <h3 id="Польза для доступности">Польза для доступности</h3>
+            <div class="section-content">
+              <p>Единицы <code>em</code> и <code>rem</code> — масштабируемый и гибкий способ изменения размеров шрифта на странице, в отличие от <code>px</code>. Если измените размер шрифта корневого элемента, все элементы, размер которых измеряется с помощью <code>em</code> или <code>rem</code>, будут автоматически обновлены, чтобы сохранить их относительные значения.</p>
+              <p>Для того, чтобы шрифты на странице были доступными, рекомендуют использовать относительные единицы вместо абсолютных. Это особенно важно для пользователей, которые изменяют размер шрифта, разрядку букв и размеры других элементов для более удобного чтения и взаимодействия. Так изменение настроек шрифта в браузере пользователя не приведёт к проблемам со стилями, читаемостью или непредсказуемым результатам.</p>
+            </div>
+          </section>
+          
+        </article>
+      </section>
+      </article>
+    </main>
+  </div>
+</body>
