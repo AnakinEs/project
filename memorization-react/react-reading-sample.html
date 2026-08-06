@@ -26,16 +26,35 @@
     </main>
   </div>
   <script>
-    function show(param) {
-      if ((event.target.parentElement.tagName == "PRE") && (event.target.parentElement.nextElementSibling.tagName == "IFRAME")) {
-        event.target.parentElement.nextElementSibling.remove();
-        event.target.parentElement.insertAdjacentHTML('afterend', param);
-        event.target.blur();
-      } else if ((event.target.parentElement.tagName == "PRE") && !(event.target.parentElement.nextElementSibling.tagName == "IFRAME")) {
-        event.target.parentElement.insertAdjacentHTML('afterend', param);
-        event.target.blur();
-      }
+    function loadContent(element, srcString) {
+      const iframe = element.nextElementSibling;
+      iframe.style.display = 'block';
+      iframe.src = srcString;
     }
+   </script>
+  
+  <script>
+    function show(param, elem) {
+      let pre = elem.parentElement.tagName;
+      let next;
+      
+      if(elem.parentElement.nextElementSibling){
+        next = elem.parentElement.nextElementSibling.tagName;
+      } else {
+        next = false;
+      }
+      
+      
+
+      if(pre=="PRE" && next=="IFRAME"){
+        elem.parentElement.nextElementSibling.remove();
+        elem.parentElement.insertAdjacentHTML('afterend', param);
+        elem.blur();
+      }else if((pre=="PRE") && !(next=="IFRAME")){
+        elem.parentElement.insertAdjacentHTML('afterend', param);
+        elem.blur();
+      } 
+     }
   </script>
 
   <script>
